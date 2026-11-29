@@ -1134,9 +1134,21 @@ ul#rk9-links li {
     width: 80%;
 }
 
-.mon-usage-container h3 a {
+.mon-usage-container h3 {
+    width: 50%;
+    display: inline-block;
+}
+
+.mon-usage-container ul {
     float: right;
-    font-size: .8em;
+    display: inline-block;
+    list-style-type: none;
+    padding: 0;
+    margin: .5em 0 0 0;
+}
+
+.mon-usage-container ul a {
+    font-weight: bold;
 }
 
 .mon-config-container {
@@ -1860,6 +1872,14 @@ h4#player-champs-link {
 
     .mon-usage-container h2 {
         width: 100%;
+    }
+
+    .mon-usage-container h3 {
+        width: 100%;
+    }
+
+    .mon-usage-container ul {
+        margin: 0 0 1em 0;
     }
 
     .filter-area label {

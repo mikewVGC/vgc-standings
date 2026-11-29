@@ -861,17 +861,24 @@ __TEMPLATE_FOOTER__
             </table>
         </div>
 
-        <h3>
-            {{ mon.name }} Configurations
+        <h3>{{ mon.name }} Configurations</h3>
 
-            <strong v-if="eventInfo.game == 'Champions' && season != 'grassroots'" v-cloak>
+        <ul v-if="eventInfo.game == 'Champions' && season != 'grassroots'" v-cloak>
+            <li>
                 <a
                     :href="`https://champs.reportworm.com/mon/${mon.code}`"
                     data-pass="1"
                     target="_blank"
                 >All Usage &amp; Trends On Reportworm Champs<div class="sm-icon ext-link-icon"></div></a>
-            </strong>
-        </h3>
+            </li>
+            <li v-for="altForm in mon.forms">
+                <a
+                    :href="`https://champs.reportworm.com/mon/${altForm.code}`"
+                    data-pass="1"
+                    target="_blank"
+                >All Usage &amp; Trends for {{ altForm.name }}<div class="sm-icon ext-link-icon"></div></a>
+            </li>
+        </ul>
 
         <p class="smaller-still-text">
             <strong>Pro Tip:</strong> Click checkboxes a second time (shows a dash) to exclude that criteria.
