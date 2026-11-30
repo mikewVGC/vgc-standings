@@ -252,6 +252,7 @@ def get_data_and_type(year:int, code:str):
         (f"data/majors/{year}/{code}-standings.json", DT_POKEDATA),
         (f"data/majors/{year}/{code}-roster.json", DT_RK9SCRAPER),
         (f"data/majors/{year}/{code}-roster.pl.json",DT_PLAYLATAMSCRAPER),
+        (f"data/live/{year}-{code}-standings.pd.json", DT_POKEDATA_NEW),
         (f"data/majors/grassroots/{code}-standings.json", DT_LIMITLESS),
         (f"data/majors/grassroots/{code}/roster.json", DT_VICTORYROAD),
     ]

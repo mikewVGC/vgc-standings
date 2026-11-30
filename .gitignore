@@ -4,6 +4,7 @@ regieleki.ini
 data/builder
 data/common/pokedex.json
 data/common/moves.json
+data/live
 data/majors
 data/nginx
 data/pastes

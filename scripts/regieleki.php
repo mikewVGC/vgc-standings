@@ -15,7 +15,12 @@ if (!file_exists(__DIR__ . "/../regieleki.ini")) {
 
 elog("Regieleki starting!");
 
-$data_dir_base = realpath(__DIR__ . "/../data/majors");
+$data_dir = __DIR__ . "/../data/live";
+if (!file_exists($data_dir)) {
+    mkdir($data_dir);
+}
+
+$data_dir_base = realpath($data_dir);
 
 // parse regieleki.ini (see README)
 $ini_data = parse_ini_file("regieleki.ini", true);
@@ -40,7 +45,7 @@ foreach ($ini_data as $section => $data) {
         'start' => time(),
         'end' => time() + 28800, // 8 hours
         'remote_id' => $data['pokedata_id'],
-        'local_base' => "{$data_dir_base}/{$current_season}/{$section}",
+        'local_base' => "{$data_dir_base}/{$current_season}-{$section}",
         'process' => "{$current_season}:{$section}",
     ];
 
@@ -199,6 +204,17 @@ while (1) {
 
 elog("Resetting updates file");
 file_put_contents($updates_file, "{}");
+
+elog("Cleaning up live data");
+foreach ($tournament_settings as $tour_data) {
+    foreach ([ 'standings', 'roster' ] as $data_type) {
+        $local_file = "{$tour_data['local_base']}-{$data_type}.pd.json";
+        if (file_exists($local_file)) {
+            elog("Deleting {$local_file}");
+            unlink($local_file);
+        }
+    }
+}
 
 elog("All done! Thanks for running Regieleki!");
 exit;
