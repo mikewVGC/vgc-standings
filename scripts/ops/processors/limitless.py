@@ -121,7 +121,7 @@ def process_limitless_event(data:list, tour_format:list, official_order:list, ev
                     code=mon_alt_code,
                     dex=alt,
                     types=alt_types,
-                    ability=alt_abilities[0],
+                    ability=alt_abilities[0] if len(alt_abilities) else "",
                 )
             elif alt:
                 dex_num = alt
