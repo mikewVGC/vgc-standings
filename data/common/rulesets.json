@@ -63,5 +63,11 @@
         "game": "Champions",
         "mega": true,
         "natures": true
+    },
+    {
+        "name": "Regulation M-D",
+        "game": "Champions",
+        "mega": true,
+        "natures": true
     }
 ]
