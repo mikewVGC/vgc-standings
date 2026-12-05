@@ -289,7 +289,9 @@ image_alts = {
     "zeraoramega": 10319, # not legal
     "scovillainmega": 10320,
     "glimmoramega": 10321,
-    "tatsugirimega": 10324,
+    "tatsugiricurlymega": 10322,
+    "tatsugiristretchymega": 10323,
+    "tatsugiridroopymega": 10324,
     "baxcaliburmega": 10325,
     "meowsticfmega": 10326,
 }
@@ -422,9 +424,9 @@ item_change_forms = {
     "zeraora": [{ "item": "Zeraorite", "form": "zeraoramega" }],
     "scovillain": [{ "item": "Scovillainite", "form": "scovillainmega" }],
     "glimmora": [{ "item": "Glimmoranite", "form": "glimmoramega" }],
-    "tatsugiri": [{ "item": "Tatsugirinite", "form": "tatsugirimega" }],
-    "tatsugiridroopy": [{ "item": "Tatsugirinite", "form": "tatsugirimega" }],
-    "tatsugiristretchy": [{ "item": "Tatsugirinite", "form": "tatsugirimega" }],
+    "tatsugiri": [{ "item": "Tatsugirinite", "form": "tatsugiricurlymega" }],
+    "tatsugiridroopy": [{ "item": "Tatsugirinite", "form": "tatsugiridroopymega" }],
+    "tatsugiristretchy": [{ "item": "Tatsugirinite", "form": "tatsugiristretchymega" }],
     "baxcalibur": [{ "item": "Baxcalibrite", "form": "baxcaliburmega" }],
 }
 
