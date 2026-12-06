@@ -32,7 +32,11 @@ def process_pokedata_new_event(
         with open(f"data/majors/{year}/{code}-roster.pd.json", encoding='utf8') as file:
             roster = json.loads(file.read())
     except FileNotFoundError:
-        ...
+        try:
+            with open(f"data/live/{year}-{code}-roster.pd.json", encoding='utf8') as file:
+                roster = json.loads(file.read())
+        except FileNotFoundError:
+            ...
 
     roster_lookup = {}
     corrections = []
