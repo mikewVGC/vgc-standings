@@ -24,6 +24,7 @@ $sections = [
     'standings',
 ];
 
+$tour_details = [];
 foreach ($sections as $section) {
     $url = "{$base_url}/{$hash}/{$section}";
 
@@ -37,10 +38,36 @@ foreach ($sections as $section) {
 
     echo "Done!\n";
 
-    file_put_contents("{$save_location}/{$code}-{$section}.json", $response);
+    $filename = "{$save_location}/{$code}-{$section}.json";
+
+    file_put_contents($filename, $response);
+
+    if ($section == 'details') {
+        $tour_details = json_decode($response, true);
+    }
 }
 
-echo "Don't forget to update grassroots.json\n";
+echo "Don't forget to update grassroots.json (adjust as needed):\n\n";
+
+$tour_date = date('Y-m-d', strtotime($tour_details['date']));
+
+$format = [
+    "name" => $tour_details['name'],
+    "code" => $code,
+    "region" => "Limitless",
+    "country" => "Online Event",
+    "flag" => "limitless-flag",
+    "start" => $tour_date,
+    "end" => $tour_date,
+    "game" => "Champions",
+    "format" => "Regulation M-D",
+    "rules" => [
+        "mega" => true,
+        "natures" => true,
+    ],
+];
+
+echo json_encode($format, JSON_PRETTY_PRINT) . "\n\n";
 
 echo "Done, good bye!\n";
 exit(0);
