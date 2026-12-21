@@ -136,7 +136,8 @@ export default {
                             opps[oppCode] = this.standings[oppCode] || {};
 
                             if (player.rounds[i].bye == 1) {
-                                opps[oppCode].name = "bye";
+                                //console.log(player.rounds[i], i);
+                                //opps[oppCode].name = "bye";
                             }
                         }
 

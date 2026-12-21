@@ -132,7 +132,8 @@ def process_regional(
             player_count = 0
             if game.round in players_in_cut_round:
                 player_count = players_in_cut_round[game.round]
-            players[player].rounds[ri].rname = get_round_name(game.round, tour_format, player_count)
+            if players[player].rounds[ri].rname != "3rd Place":
+                players[player].rounds[ri].rname = get_round_name(game.round, tour_format, player_count)
 
     for player in players:
         players[player].res['opp'] = calculate_res(player, players, tour_format)

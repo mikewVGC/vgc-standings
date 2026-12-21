@@ -224,7 +224,8 @@ def get_grouped_pairings(code:str, tour_format:list, details:dict, number_player
             continue
 
         res = re.findall(r"^T([0-9]{1,3})-[0-9]{1,2}$", match['match'])
-        max_cut = max(max_cut, int(res[0]))
+        if len(res) > 0:
+            max_cut = max(max_cut, int(res[0]))
 
     if max_cut > 0:
         cut_rounds = math.floor(math.log2(max_cut))
@@ -269,6 +270,7 @@ def get_grouped_pairings(code:str, tour_format:list, details:dict, number_player
                 p1_bye = True
 
         rnd = match['round']
+        rname = ""
         phase = match['phase']
 
         if phase > 1:
@@ -276,8 +278,13 @@ def get_grouped_pairings(code:str, tour_format:list, details:dict, number_player
             rnum = 0
             while cut_round >= 2:
                 cut_round = int(cut_round)
-                if match['match'].startswith(f"T{cut_round}"):
+                if 'match' not in match:
+                    p1_bye = True
+                elif match['match'].startswith(f"T{cut_round}"):
                     rnd += rnum
+                elif match['match'] == "3P":
+                    rnd += rnum
+                    rname = "3rd Place"
                 cut_round /= 2
                 rnum += 1
 
@@ -301,7 +308,7 @@ def get_grouped_pairings(code:str, tour_format:list, details:dict, number_player
 
             pairings_by_player[p_code].append(Round(
                 round=rnd,
-                rname=f"{rnd}",
+                rname=rname if len(rname) > 0 else f"{rnd}",
                 opp=p2_code if p_code == p1_code else p1_code,
                 res='W' if winner == p_code else 'L',
                 tbl=table_num,
